@@ -12,11 +12,27 @@ repository contains only reviewed distribution files.
 ## MITM rules
 
 - [WeChat Ads](https://raw.githubusercontent.com/carolcheng520/anyrule-dist/main/mitm/WeChatAds.amrs) — use with the WeChat Ads Reject routing rule.
-- [Tencent Sports Ad Block](https://raw.githubusercontent.com/carolcheng520/anyrule-dist/main/mitm/TencentSportsAdBlock.amrs) — standalone MITM rule with conservative behavior by default.
 
-MITM rules decrypt and modify matching HTTPS traffic. Review their exact
-hostnames and rules before enabling them, install only from the URLs above, and
-remove the corresponding old subscription only after a successful refresh.
+## Tencent Sports Ad Block
+
+**Current subscription** — [TencentSportsAdBlock.amod](https://raw.githubusercontent.com/carolcheng520/anyrule-dist/main/modules/TencentSportsAdBlock.amod).
+Import this URL in Anywhere → Modules. Enable global MITM, the module and its
+MITM rule set. The default mode is `conservative`. Refresh the module for
+future updates.
+
+If you are switching from the standalone rule, note your `mode` first and
+select it again in the module. Disable the standalone rule and restart
+Tencent Sports. The standalone rule takes precedence if both are enabled.
+
+**Rollback only** — [TencentSportsAdBlock.amrs](https://raw.githubusercontent.com/carolcheng520/anyrule-dist/main/mitm/TencentSportsAdBlock.amrs)
+is frozen and receives no updates. Keep it disabled. To roll back, disable
+the module, enable the standalone rule and restart Tencent Sports.
+
+## Installation and updates
+
+MITM rules decrypt and modify matching HTTPS traffic. Review the hostnames
+and rules before enabling them. Install only from the URLs above and make
+sure the MITM certificate is trusted.
 
 `main` is the mutable update channel. Each distribution commit records the
 private source commit, its successful CI run, and the SHA-256 of every rule
