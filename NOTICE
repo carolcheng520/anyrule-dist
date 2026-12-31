@@ -17,7 +17,7 @@ WeChat advertising rules
 - The referenced GitLab content and a repository-wide license were not
   anonymously accessible during the 2026-08-21 distribution review.
 
-Tencent Sports MITM rule
+Tencent Sports frozen standalone rule (mitm/TencentSportsAdBlock.amrs)
 - Upstream reference:
   https://github.com/Hey-sayiwanna/TencentSports-Surge
 - Reviewed source revision:
@@ -30,6 +30,14 @@ Tencent Sports MITM rule
   upstream scripts are not executed by the generator or publisher.
 - GitHub reported no recognized repository license during the 2026-08-21
   distribution review.
+
+Tencent Sports maintained module (modules/TencentSportsAdBlock.amod)
+- Upstream reference:
+  https://github.com/Hey-sayiwanna/TencentSports-Surge
+- The module's SOURCE-REVISION and SOURCE-SHA256 headers identify the reviewed
+  snapshot and its script inventory, including references excluded from use.
+- Only selected response filters are implemented locally. No upstream script
+  is executed or distributed by this workflow.
 
 These notices describe provenance and review boundaries. They are not a legal
 opinion and do not expand any upstream license or permission.
